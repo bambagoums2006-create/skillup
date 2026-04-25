@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — SkillUp</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.page-hero {
+  background:var(--primary);
+  padding:10rem 0 5rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.page-hero::before {
+  content:'';position:absolute;
+  bottom:-30%;left:-10%;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(244,162,97,0.12) 0%,transparent 65%);
+  pointer-events:none;
+}
+.page-hero h1 { font-size:clamp(2.2rem,5vw,3.5rem); color:var(--white); margin-bottom:1rem; }
+.page-hero p  { color:rgba(255,255,255,0.6); font-size:1.05rem; max-width:500px; margin:0 auto; }
+.breadcrumb   { display:flex;gap:0.5rem;align-items:center;justify-content:center;margin-bottom:1.5rem;font-size:0.82rem; }
+.breadcrumb a { color:rgba(255,255,255,0.4);text-decoration:none;transition:color var(--transition); }
+.breadcrumb a:hover { color:var(--white); }
+.breadcrumb span { color:rgba(255,255,255,0.2); }
+.breadcrumb strong { color:rgba(255,255,255,0.7); }
+
+/* CONTACT LAYOUT */
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1.6fr;
+  gap:4rem;
+  align-items:start;
+}
+
+/* INFO CARDS */
+.contact-info { display:flex; flex-direction:column; gap:1.2rem; }
+.info-card {
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.5rem;
+  display:flex;
+  gap:1rem;
+  align-items:flex-start;
+  transition:transform var(--transition),box-shadow var(--transition);
+}
+.info-card:hover { transform:translateX(4px); box-shadow:var(--shadow-sm); }
+.info-icon {
+  width:44px;height:44px;
+  border-radius:10px;
+  background:var(--primary);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;
+  flex-shrink:0;
+}
+.info-card h4 { font-size:0.85rem; font-weight:600; margin-bottom:0.25rem; }
+.info-card p  { font-size:0.85rem; color:var(--muted); line-height:1.5; margin:0; }
+.info-card a  { color:var(--accent); text-decoration:none; font-size:0.85rem; }
+.info-card a:hover { text-decoration:underline; }
+
+/* FORM */
+.form-card {
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:2.5rem;
+  box-shadow:var(--shadow-sm);
+}
+.form-card h3 { font-size:1.3rem; margin-bottom:0.4rem; }
+.form-card .form-subtitle { font-size:0.88rem; color:var(--muted); margin-bottom:2rem; }
+
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.form-group { margin-bottom:1.3rem; }
+.form-group label {
+  display:block;
+  font-size:0.85rem;
+  font-weight:500;
+  color:var(--primary);
+  margin-bottom:0.5rem;
+}
+.form-group label .required { color:var(--accent); margin-left:2px; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width:100%;
+  padding:0.8rem 1rem;
+  border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  font-family:'DM Sans',sans-serif;
+  font-size:0.92rem;
+  color:var(--primary);
+  background:var(--light);
+  transition:border-color var(--transition),box-shadow var(--transition),background var(--transition);
+  outline:none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color:var(--primary);
+  background:var(--white);
+  box-shadow:0 0 0 3px rgba(15,14,23,0.06);
+}
+.form-group input.error,
+.form-group select.error,
+.form-group textarea.error {
+  border-color:var(--accent);
+  background:#fff8f8;
+}
+.form-group textarea { resize:vertical; min-height:130px; }
+.field-error {
+  display:none;
+  font-size:0.78rem;
+  color:var(--accent);
+  margin-top:0.35rem;
+}
+.form-submit { margin-top:0.5rem; }
+.form-submit button {
+  width:100%;
+  padding:1rem;
+  background:var(--primary);
+  color:var(--white);
+  border:none;
+  border-radius:var(--radius-sm);
+  font-family:'DM Sans',sans-serif;
+  font-size:1rem;
+  font-weight:500;
+  cursor:pointer;
+  transition:all var(--transition);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:0.5rem;
+}
+.form-submit button:hover { background:#1e1d2e; transform:translateY(-2px); box-shadow:var(--shadow-md); }
+.form-submit button:disabled { opacity:0.7; cursor:not-allowed; transform:none; }
+.form-note { font-size:0.78rem; color:var(--muted); margin-top:0.8rem; text-align:center; }
+
+/* FAQ */
+.faq-section { background:var(--light); }
+.faq-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:1.2rem;
+  margin-top:3rem;
+}
+.faq-item {
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+}
+.faq-question {
+  width:100%;
+  text-align:left;
+  padding:1.2rem 1.5rem;
+  background:none;
+  border:none;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.92rem;
+  font-weight:500;
+  color:var(--primary);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  transition:background var(--transition);
+}
+.faq-question:hover { background:var(--light); }
+.faq-arrow { font-size:0.8rem; transition:transform var(--transition); flex-shrink:0; }
+.faq-item.open .faq-arrow { transform:rotate(180deg); }
+.faq-answer {
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.35s ease;
+}
+.faq-item.open .faq-answer { max-height:200px; }
+.faq-answer p {
+  padding:0 1.5rem 1.2rem;
+  font-size:0.88rem;
+  color:var(--muted);
+  line-height:1.65;
+}
+
+@media (max-width:900px) {
+  .contact-grid { grid-template-columns:1fr; }
+  .form-row { grid-template-columns:1fr; }
+  .faq-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Skill<span>Up</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="apropos.html">À propos</a></li>
+    <li><a href="formations.html">Formations</a></li>
+    <li><a href="equipe.html">Équipe</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Nous contacter</a>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Accueil</a>
+  <a href="apropos.html">À propos</a>
+  <a href="formations.html">Formations</a>
+  <a href="equipe.html">Équipe</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="index.html">Accueil</a><span>/</span><strong>Contact</strong>
+    </nav>
+    <span class="tag tag-light" style="margin-bottom:1.2rem;display:inline-block">On est là</span>
+    <h1>Contactez-<em style="color:var(--accent2);font-style:normal">nous</em></h1>
+    <p>Une question sur nos formations, un problème technique ou simplement envie d'en savoir plus ? Écrivez-nous.</p>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- INFO -->
+      <div class="contact-info fade-in">
+        <div class="info-card">
+          <div class="info-icon">📧</div>
+          <div>
+            <h4>Email</h4>
+            <a href="mailto:contact@skillup.sn">contact@skillup.sn</a>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">📍</div>
+          <div>
+            <h4>Adresse</h4>
+            <p>Institut Supérieur d'Informatique<br>Dakar, Sénégal</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">⏰</div>
+          <div>
+            <h4>Disponibilité</h4>
+            <p>Lundi — Vendredi<br>8h00 – 18h00</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">💬</div>
+          <div>
+            <h4>Temps de réponse</h4>
+            <p>Nous répondons en général sous <strong>24h</strong> ouvrées.</p>
+          </div>
+        </div>
+
+        <!-- ÉQUIPE RAPIDE -->
+        <div style="background:var(--primary);border-radius:var(--radius);padding:1.5rem;margin-top:0.5rem">
+          <p style="font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:rgba(255,255,255,0.4);margin-bottom:1rem">Contacts directs</p>
+          <div style="display:flex;flex-direction:column;gap:0.8rem">
+            <div style="display:flex;align-items:center;gap:0.8rem">
+              <div style="width:34px;height:34px;border-radius:50%;background:rgba(83,74,183,0.3);display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0">👨🏾</div>
+              <div>
+                <div style="font-size:0.85rem;font-weight:500;color:var(--white)">Papa Amadou Kane</div>
+                <div style="font-size:0.75rem;color:rgba(255,255,255,0.4)">Chef de projet</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.8rem">
+              <div style="width:34px;height:34px;border-radius:50%;background:rgba(6,214,160,0.2);display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0">👨🏾</div>
+              <div>
+                <div style="font-size:0.85rem;font-weight:500;color:var(--white)">Serigne A. B. Goumbala</div>
+                <div style="font-size:0.75rem;color:rgba(255,255,255,0.4)">Lead développeur</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.8rem">
+              <div style="width:34px;height:34px;border-radius:50%;background:rgba(25,95,165,0.3);display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0">👩🏾</div>
+              <div>
+                <div style="font-size:0.85rem;font-weight:500;color:var(--white)">Haoua Mamadou Ndione</div>
+                <div style="font-size:0.75rem;color:rgba(255,255,255,0.4)">Contenu & Design</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.8rem">
+              <div style="width:34px;height:34px;border-radius:50%;background:rgba(244,162,97,0.2);display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0">👨🏾</div>
+              <div>
+                <div style="font-size:0.85rem;font-weight:500;color:var(--white)">Boubacar Thierry Sossou</div>
+                <div style="font-size:0.75rem;color:rgba(255,255,255,0.4)">Qualité & Tests</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="form-card fade-in">
+        <h3>Envoyez-nous un message</h3>
+        <p class="form-subtitle">Tous les champs marqués d'un <span style="color:var(--accent)">*</span> sont obligatoires.</p>
+
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prenom">Prénom <span class="required">*</span></label>
+              <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" required>
+              <span class="field-error">Ce champ est obligatoire.</span>
+            </div>
+            <div class="form-group">
+              <label for="nom">Nom <span class="required">*</span></label>
+              <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+              <span class="field-error">Ce champ est obligatoire.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email <span class="required">*</span></label>
+            <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+            <span class="field-error">Ce champ est obligatoire.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="sujet">Sujet <span class="required">*</span></label>
+            <select id="sujet" name="sujet" required>
+              <option value="">— Choisissez un sujet —</option>
+              <option value="info">Demande d'information</option>
+              <option value="inscription">Inscription à une formation</option>
+              <option value="partenariat">Partenariat</option>
+              <option value="technique">Problème technique</option>
+              <option value="autre">Autre</option>
+            </select>
+            <span class="field-error">Veuillez choisir un sujet.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message <span class="required">*</span></label>
+            <textarea id="message" name="message" placeholder="Décrivez votre demande en détail…" required></textarea>
+            <span class="field-error">Ce champ est obligatoire.</span>
+          </div>
+
+          <div class="form-submit">
+            <button type="submit" id="submitBtn">
+              <span>Envoyer le message</span> →
+            </button>
+          </div>
+          <p class="form-note">Vos données ne seront jamais partagées avec des tiers.</p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-pad faq-section">
+  <div class="container">
+    <div class="text-center fade-in" style="margin-bottom:3rem">
+      <span class="tag tag-accent">FAQ</span>
+      <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);margin-top:0.3rem">Questions fréquentes</h2>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item fade-in">
+        <button class="faq-question">
+          Comment s'inscrire à une formation ?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <p>Il vous suffit de remplir le formulaire de contact ci-dessus en précisant la formation qui vous intéresse. Notre équipe vous recontactera sous 24h pour finaliser votre inscription.</p>
+        </div>
+      </div>
+      <div class="faq-item fade-in">
+        <button class="faq-question">
+          Les formations sont-elles certifiantes ?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <p>Oui, toutes nos formations aboutissent à une certification délivrée par SkillUp, reconnue par nos partenaires entreprises. Un certificat vous est remis à l'issue de la formation.</p>
+        </div>
+      </div>
+      <div class="faq-item fade-in">
+        <button class="faq-question">
+          Peut-on suivre plusieurs formations en même temps ?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <p>Oui, notre plateforme vous permet de suivre plusieurs formations simultanément. Nous vous conseillons néanmoins de ne pas dépasser 2 formations en parallèle pour maintenir une bonne progression.</p>
+        </div>
+      </div>
+      <div class="faq-item fade-in">
+        <button class="faq-question">
+          Les formations sont-elles accessibles sur mobile ?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <p>Absolument. Notre plateforme est entièrement responsive et optimisée pour une utilisation sur smartphone, tablette et ordinateur. Apprenez où vous voulez, quand vous voulez.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Skill<span>Up</span></a>
+        <p>Plateforme de formation professionnelle dédiée au développement des compétences. Apprenez, progressez, réussissez.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="formations.html">Formations</a></li>
+          <li><a href="equipe.html">Équipe</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Formations</h4>
+        <ul>
+          <li><a href="formations.html">Management</a></li>
+          <li><a href="formations.html">Marketing</a></li>
+          <li><a href="formations.html">Technologie</a></li>
+          <li><a href="formations.html">Finance</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <strong>SkillUp</strong> · Projet ISI Groupe GL/IAGE · Module Atelier Créatif 2026
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+// FAQ accordion
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>

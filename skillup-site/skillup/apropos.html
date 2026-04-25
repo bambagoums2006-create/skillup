@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>À propos — SkillUp</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.page-hero {
+  background: var(--primary);
+  padding: 10rem 0 6rem;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.page-hero::before {
+  content:'';
+  position:absolute;
+  top:-30%;left:50%;
+  transform:translateX(-50%);
+  width:800px;height:800px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(230,57,70,0.15) 0%,transparent 65%);
+  pointer-events:none;
+}
+.page-hero h1 { font-size:clamp(2.2rem,5vw,3.5rem); color:var(--white); margin-bottom:1rem; }
+.page-hero p  { color:rgba(255,255,255,0.6); font-size:1.05rem; max-width:500px; margin:0 auto; }
+.breadcrumb   { display:flex; gap:0.5rem; align-items:center; justify-content:center; margin-bottom:1.5rem; font-size:0.82rem; }
+.breadcrumb a { color:rgba(255,255,255,0.4); text-decoration:none; transition:color var(--transition); }
+.breadcrumb a:hover { color:var(--white); }
+.breadcrumb span { color:rgba(255,255,255,0.2); }
+.breadcrumb strong { color:rgba(255,255,255,0.7); }
+
+/* MISSION */
+.mission-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5rem;
+  align-items:center;
+}
+.mission-visual {
+  position:relative;
+}
+.mission-img-box {
+  background:var(--primary);
+  border-radius:20px;
+  height:380px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:5rem;
+  position:relative;
+  overflow:hidden;
+}
+.mission-img-box::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 30% 50%, rgba(230,57,70,0.3), transparent 70%);
+}
+.mission-badge {
+  position:absolute;
+  bottom:-20px; right:-20px;
+  background:var(--white);
+  border-radius:14px;
+  padding:1.1rem 1.4rem;
+  box-shadow:var(--shadow-lg);
+  text-align:center;
+}
+.mission-badge-num { font-family:'Syne',sans-serif; font-size:2rem; font-weight:800; color:var(--accent); line-height:1; }
+.mission-badge-label { font-size:0.78rem; color:var(--muted); margin-top:0.2rem; }
+
+.mission-text h2 { font-size:clamp(1.6rem,3vw,2.2rem); margin-bottom:1.2rem; }
+.mission-text p  { color:var(--muted); line-height:1.75; margin-bottom:1rem; font-size:0.95rem; }
+.mission-list    { list-style:none; margin-top:1.5rem; display:flex; flex-direction:column; gap:0.8rem; }
+.mission-list li {
+  display:flex; gap:0.8rem; align-items:flex-start;
+  font-size:0.92rem; color:var(--primary);
+}
+.mission-list li::before {
+  content:'→';
+  color:var(--accent);
+  font-weight:700;
+  flex-shrink:0;
+  margin-top:1px;
+}
+
+/* VALUES */
+.values-section { background:var(--light); }
+.values-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1.2rem;
+  margin-top:3rem;
+}
+.value-card {
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.8rem 1.5rem;
+  text-align:center;
+  transition:transform var(--transition),box-shadow var(--transition);
+}
+.value-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-md); }
+.value-icon { font-size:2.2rem; margin-bottom:1rem; }
+.value-card h3 { font-size:1rem; margin-bottom:0.5rem; }
+.value-card p  { font-size:0.84rem; color:var(--muted); line-height:1.6; }
+
+/* TIMELINE */
+.timeline { position:relative; margin-top:3rem; }
+.timeline::before {
+  content:'';
+  position:absolute;
+  left:50%; top:0; bottom:0;
+  width:2px;
+  background:linear-gradient(to bottom,var(--accent),transparent);
+  transform:translateX(-50%);
+}
+.tl-item {
+  display:grid;
+  grid-template-columns:1fr 60px 1fr;
+  gap:1.5rem;
+  align-items:center;
+  margin-bottom:2.5rem;
+}
+.tl-item:nth-child(even) .tl-left  { order:3; text-align:left; }
+.tl-item:nth-child(even) .tl-right { order:1; text-align:right; }
+.tl-dot {
+  width:44px; height:44px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--white);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.1rem;
+  margin:0 auto;
+  box-shadow:0 0 0 6px rgba(230,57,70,0.15);
+  position:relative;
+  z-index:1;
+}
+.tl-year {
+  font-family:'Syne',sans-serif;
+  font-size:0.72rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.07em;
+  color:var(--accent);
+  margin-bottom:0.3rem;
+}
+.tl-left h3, .tl-right h3 { font-size:1rem; margin-bottom:0.3rem; }
+.tl-left p,  .tl-right p  { font-size:0.84rem; color:var(--muted); line-height:1.6; }
+.tl-left  { text-align:right; }
+
+@media (max-width:900px) {
+  .mission-grid { grid-template-columns:1fr; }
+  .values-grid  { grid-template-columns:1fr 1fr; }
+  .timeline::before { left:20px; }
+  .tl-item {
+    grid-template-columns:40px 1fr;
+    gap:1rem;
+  }
+  .tl-item:nth-child(even) .tl-left,
+  .tl-item:nth-child(even) .tl-right { order:unset; text-align:left; }
+  .tl-left  { display:none; }
+  .tl-dot   { margin:0; }
+}
+@media (max-width:600px) {
+  .values-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Skill<span>Up</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="apropos.html">À propos</a></li>
+    <li><a href="formations.html">Formations</a></li>
+    <li><a href="equipe.html">Équipe</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Nous contacter</a>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Accueil</a>
+  <a href="apropos.html">À propos</a>
+  <a href="formations.html">Formations</a>
+  <a href="equipe.html">Équipe</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="index.html">Accueil</a>
+      <span>/</span>
+      <strong>À propos</strong>
+    </nav>
+    <span class="tag tag-light" style="margin-bottom:1.2rem;display:inline-block">Notre histoire</span>
+    <h1>À propos de <em style="color:var(--accent);font-style:normal">SkillUp</em></h1>
+    <p>Une plateforme née d'une conviction : les compétences professionnelles ne devraient pas être réservées à quelques-uns.</p>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="section-pad">
+  <div class="container">
+    <div class="mission-grid">
+      <div class="mission-visual fade-in">
+        <div class="mission-img-box">🚀</div>
+        <div class="mission-badge">
+          <div class="mission-badge-num">2024</div>
+          <div class="mission-badge-label">Année de création</div>
+        </div>
+      </div>
+      <div class="mission-text fade-in">
+        <span class="tag tag-accent">Notre mission</span>
+        <h2>Rendre la formation professionnelle accessible à tous</h2>
+        <p>SkillUp est née d'un constat simple : des milliers de personnes souhaitent progresser dans leur carrière mais n'ont pas accès aux bonnes ressources au bon moment.</p>
+        <p>Notre mission est de démocratiser l'accès à la formation professionnelle en proposant des contenus de qualité, flexibles et abordables.</p>
+        <ul class="mission-list">
+          <li>Des formations conçues avec des experts du terrain</li>
+          <li>Un accès 100% en ligne, à votre rythme</li>
+          <li>Des certifications reconnues par les employeurs</li>
+          <li>Un accompagnement personnalisé tout au long du parcours</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section-pad values-section">
+  <div class="container text-center">
+    <span class="tag tag-accent">Nos valeurs</span>
+    <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);margin-top:0.3rem">Ce qui nous guide chaque jour</h2>
+    <div class="values-grid">
+      <div class="value-card fade-in">
+        <div class="value-icon">🎯</div>
+        <h3>Excellence</h3>
+        <p>Nous ne proposons que des contenus rigoureusement sélectionnés et validés par des experts.</p>
+      </div>
+      <div class="value-card fade-in">
+        <div class="value-icon">🤝</div>
+        <h3>Accessibilité</h3>
+        <p>La formation professionnelle de qualité doit être accessible à tous, sans barrière géographique ni financière.</p>
+      </div>
+      <div class="value-card fade-in">
+        <div class="value-icon">💡</div>
+        <h3>Innovation</h3>
+        <p>Nous innovons constamment pour proposer des méthodes d'apprentissage adaptées aux réalités d'aujourd'hui.</p>
+      </div>
+      <div class="value-card fade-in">
+        <div class="value-icon">🌱</div>
+        <h3>Impact</h3>
+        <p>Chaque formation doit avoir un impact concret et mesurable sur la carrière de nos apprenants.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section-pad">
+  <div class="container">
+    <div class="text-center fade-in" style="margin-bottom:4rem">
+      <span class="tag tag-accent">Notre parcours</span>
+      <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);margin-top:0.3rem">L'histoire de SkillUp</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item fade-in">
+        <div class="tl-left">
+          <div class="tl-year">2023</div>
+          <h3>Naissance de l'idée</h3>
+          <p>L'équipe fondatrice identifie un manque criant de formations pratiques accessibles.</p>
+        </div>
+        <div class="tl-dot">💡</div>
+        <div class="tl-right"></div>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-left"></div>
+        <div class="tl-dot">🛠️</div>
+        <div class="tl-right">
+          <div class="tl-year">Début 2024</div>
+          <h3>Développement de la plateforme</h3>
+          <p>Conception et développement de la première version de SkillUp par notre équipe technique.</p>
+        </div>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-left">
+          <div class="tl-year">Mi-2024</div>
+          <h3>Lancement officiel</h3>
+          <p>Mise en ligne de la plateforme avec les 5 premières formations et 100 premiers apprenants.</p>
+        </div>
+        <div class="tl-dot">🚀</div>
+        <div class="tl-right"></div>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-left"></div>
+        <div class="tl-dot">🏆</div>
+        <div class="tl-right">
+          <div class="tl-year">2025</div>
+          <h3>500+ apprenants formés</h3>
+          <p>Cap des 500 apprenants franchi, catalogue étendu à 12 formations certifiantes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-pad" style="background:var(--primary);position:relative;overflow:hidden">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(230,57,70,0.2),transparent 60%)"></div>
+  <div class="container text-center" style="position:relative;z-index:1">
+    <div class="fade-in">
+      <span class="tag tag-light">Rejoignez-nous</span>
+      <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem);color:var(--white);margin-bottom:1rem">Faites partie de l'aventure</h2>
+      <p style="color:rgba(255,255,255,0.6);margin-bottom:2rem;max-width:440px;margin-left:auto;margin-right:auto">Rejoignez notre communauté d'apprenants et transformez votre carrière avec SkillUp.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <a href="formations.html" class="btn btn-accent">Voir les formations</a>
+        <a href="equipe.html" class="btn btn-outline-white">Rencontrer l'équipe</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Skill<span>Up</span></a>
+        <p>Plateforme de formation professionnelle dédiée au développement des compétences. Apprenez, progressez, réussissez.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="formations.html">Formations</a></li>
+          <li><a href="equipe.html">Équipe</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Formations</h4>
+        <ul>
+          <li><a href="formations.html">Management</a></li>
+          <li><a href="formations.html">Marketing</a></li>
+          <li><a href="formations.html">Technologie</a></li>
+          <li><a href="formations.html">Finance</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <strong>SkillUp</strong> · Projet ISI Groupe GL/IAGE · Module Atelier Créatif 2026
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

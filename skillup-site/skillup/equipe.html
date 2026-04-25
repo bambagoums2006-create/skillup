@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Équipe — SkillUp</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.page-hero {
+  background:var(--primary);
+  padding:10rem 0 5rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.page-hero::before {
+  content:'';position:absolute;
+  top:-30%;right:-10%;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(6,214,160,0.12) 0%,transparent 65%);
+  pointer-events:none;
+}
+.page-hero h1 { font-size:clamp(2.2rem,5vw,3.5rem); color:var(--white); margin-bottom:1rem; }
+.page-hero p  { color:rgba(255,255,255,0.6); font-size:1.05rem; max-width:500px; margin:0 auto; }
+.breadcrumb   { display:flex;gap:0.5rem;align-items:center;justify-content:center;margin-bottom:1.5rem;font-size:0.82rem; }
+.breadcrumb a { color:rgba(255,255,255,0.4);text-decoration:none;transition:color var(--transition); }
+.breadcrumb a:hover { color:var(--white); }
+.breadcrumb span { color:rgba(255,255,255,0.2); }
+.breadcrumb strong { color:rgba(255,255,255,0.7); }
+
+/* TEAM GRID */
+.team-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:2rem;
+  margin-top:3rem;
+}
+.member-card {
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  transition:transform var(--transition),box-shadow var(--transition);
+  display:grid;
+  grid-template-columns:160px 1fr;
+}
+.member-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+.member-photo {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:4rem;
+  min-height:200px;
+  flex-shrink:0;
+}
+.member-info { padding:1.8rem 1.8rem 1.8rem 0; }
+.member-role-badge {
+  display:inline-block;
+  font-size:0.72rem;
+  font-weight:600;
+  padding:0.3rem 0.8rem;
+  border-radius:50px;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  margin-bottom:0.7rem;
+}
+.member-info h3 { font-size:1.2rem; margin-bottom:0.3rem; }
+.member-info .member-title { font-size:0.85rem; color:var(--accent); font-weight:500; margin-bottom:0.8rem; }
+.member-info p { font-size:0.88rem; color:var(--muted); line-height:1.65; margin-bottom:1.2rem; }
+.member-skills { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:1.2rem; }
+.skill-tag {
+  font-size:0.75rem;
+  padding:0.25rem 0.7rem;
+  background:var(--light);
+  border:1px solid var(--border);
+  border-radius:50px;
+  color:var(--muted);
+  font-weight:500;
+}
+.member-links { display:flex; gap:0.7rem; }
+.member-link {
+  width:34px;height:34px;
+  border-radius:8px;
+  background:var(--light);
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;
+  text-decoration:none;
+  transition:background var(--transition),border-color var(--transition),transform var(--transition);
+}
+.member-link:hover { background:var(--primary); border-color:var(--primary); transform:scale(1.1); }
+
+/* ROLE COLORS */
+.role-chef   { background:rgba(83,74,183,0.1); color:#3C3489; }
+.role-lead   { background:rgba(6,214,160,0.1); color:#085041; }
+.role-design { background:rgba(25,95,165,0.1); color:#0C447C; }
+.role-qa     { background:rgba(244,162,97,0.12); color:#633806; }
+
+.photo-chef   { background:linear-gradient(135deg,#1a1a2e,#534AB7); }
+.photo-lead   { background:linear-gradient(135deg,#0f2027,#0F6E56); }
+.photo-design { background:linear-gradient(135deg,#0C447C,#185FA5); }
+.photo-qa     { background:linear-gradient(135deg,#633806,#e76f51); }
+
+/* ORGA SECTION */
+.orga-section { background:var(--light); }
+.orga-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1.2rem;
+  margin-top:3rem;
+}
+.orga-card {
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.6rem 1.3rem;
+  text-align:center;
+  transition:transform var(--transition),box-shadow var(--transition);
+}
+.orga-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); }
+.orga-icon { font-size:2rem; margin-bottom:0.8rem; }
+.orga-card h4 { font-size:0.95rem; margin-bottom:0.5rem; }
+.orga-card p  { font-size:0.82rem; color:var(--muted); line-height:1.6; }
+
+@media (max-width:900px) {
+  .team-grid { grid-template-columns:1fr; }
+  .member-card { grid-template-columns:1fr; }
+  .member-photo { min-height:160px; }
+  .member-info  { padding:1.5rem; }
+  .orga-grid { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:600px) {
+  .orga-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Skill<span>Up</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="apropos.html">À propos</a></li>
+    <li><a href="formations.html">Formations</a></li>
+    <li><a href="equipe.html">Équipe</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Nous contacter</a>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Accueil</a>
+  <a href="apropos.html">À propos</a>
+  <a href="formations.html">Formations</a>
+  <a href="equipe.html">Équipe</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="index.html">Accueil</a><span>/</span><strong>Équipe</strong>
+    </nav>
+    <span class="tag tag-light" style="margin-bottom:1.2rem;display:inline-block">Les membres</span>
+    <h1>Notre <em style="color:var(--accent3);font-style:normal">équipe</em></h1>
+    <p>Quatre étudiants de l'ISI réunis autour d'un projet commun : créer une plateforme de formation accessible et impactante.</p>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section-pad">
+  <div class="container">
+    <div class="text-center fade-in">
+      <span class="tag tag-accent">L'équipe projet</span>
+      <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);margin-top:0.3rem">Faites connaissance avec l'équipe</h2>
+    </div>
+    <div class="team-grid">
+
+      <div class="member-card fade-in">
+        <div class="member-photo photo-chef">👨🏾‍💼</div>
+        <div class="member-info">
+          <span class="member-role-badge role-chef">Chef de projet</span>
+          <h3>Papa Amadou Kane</h3>
+          <div class="member-title">Coordination & Pilotage</div>
+          <p>Responsable de l'organisation générale du projet, Papa Amadou assure la coordination de l'équipe, la gestion du Trello et la rédaction de la synthèse réflexive.</p>
+          <div class="member-skills">
+            <span class="skill-tag">Gestion de projet</span>
+            <span class="skill-tag">Communication</span>
+            <span class="skill-tag">Trello</span>
+            <span class="skill-tag">Leadership</span>
+          </div>
+          <div class="member-links">
+            <a href="contact.html" class="member-link" title="Contact">✉️</a>
+            <a href="#" class="member-link" title="GitHub">⌨️</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="member-card fade-in">
+        <div class="member-photo photo-lead">👨🏾‍💻</div>
+        <div class="member-info">
+          <span class="member-role-badge role-lead">Lead Développeur</span>
+          <h3>Serigne Ahmadou Bamba Goumbala</h3>
+          <div class="member-title">Développement & GitHub</div>
+          <p>Référent technique de l'équipe, Serigne crée et maintient le repository GitHub, définit les conventions de code et développe les pages clés du site vitrine.</p>
+          <div class="member-skills">
+            <span class="skill-tag">HTML/CSS</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">GitHub</span>
+            <span class="skill-tag">Versionning</span>
+          </div>
+          <div class="member-links">
+            <a href="contact.html" class="member-link" title="Contact">✉️</a>
+            <a href="#" class="member-link" title="GitHub">⌨️</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="member-card fade-in">
+        <div class="member-photo photo-design">👩🏾‍🎨</div>
+        <div class="member-info">
+          <span class="member-role-badge role-design">Contenu & Design</span>
+          <h3>Haoua Mamadou Ndione</h3>
+          <div class="member-title">Design & Rédaction</div>
+          <p>En charge de l'identité visuelle et du contenu éditorial, Haoua définit la charte graphique, réalise les maquettes et rédige les textes du site vitrine.</p>
+          <div class="member-skills">
+            <span class="skill-tag">Design UI</span>
+            <span class="skill-tag">Rédaction</span>
+            <span class="skill-tag">Maquettage</span>
+            <span class="skill-tag">UX</span>
+          </div>
+          <div class="member-links">
+            <a href="contact.html" class="member-link" title="Contact">✉️</a>
+            <a href="#" class="member-link" title="GitHub">⌨️</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="member-card fade-in">
+        <div class="member-photo photo-qa">👨🏾‍🔬</div>
+        <div class="member-info">
+          <span class="member-role-badge role-qa">Qualité & Tests</span>
+          <h3>Boubacar Thierry Sossou</h3>
+          <div class="member-title">Tests & Validation</div>
+          <p>Garant de la qualité du livrable, Boubacar teste l'ensemble des pages, vérifie la compatibilité mobile/desktop et valide chaque fonctionnalité avant livraison.</p>
+          <div class="member-skills">
+            <span class="skill-tag">Tests manuels</span>
+            <span class="skill-tag">HTML/CSS</span>
+            <span class="skill-tag">Débogage</span>
+            <span class="skill-tag">Responsive</span>
+          </div>
+          <div class="member-links">
+            <a href="contact.html" class="member-link" title="Contact">✉️</a>
+            <a href="#" class="member-link" title="GitHub">⌨️</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ORGANISATION -->
+<section class="section-pad orga-section">
+  <div class="container text-center">
+    <span class="tag tag-accent">Notre organisation</span>
+    <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);margin-top:0.3rem">Comment on travaille ensemble</h2>
+    <div class="orga-grid">
+      <div class="orga-card fade-in">
+        <div class="orga-icon">🎯</div>
+        <h4>1 tâche = 1 responsable</h4>
+        <p>Chaque tâche Trello est assignée à une seule personne. Clarté et responsabilité garanties.</p>
+      </div>
+      <div class="orga-card fade-in">
+        <div class="orga-icon">💬</div>
+        <h4>Communication continue</h4>
+        <p>WhatsApp pour les urgences, Trello pour le suivi. Des points réguliers pour rester alignés.</p>
+      </div>
+      <div class="orga-card fade-in">
+        <div class="orga-icon">✅</div>
+        <h4>Double validation</h4>
+        <p>Boubacar teste, Serigne relit le code. Rien ne part en production sans validation préalable.</p>
+      </div>
+      <div class="orga-card fade-in">
+        <div class="orga-icon">🔄</div>
+        <h4>Méthode Agile</h4>
+        <p>Itérations courtes, feedback rapide et amélioration continue. On avance, on teste, on ajuste.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-pad" style="background:var(--primary);position:relative;overflow:hidden">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(6,214,160,0.15),transparent 60%)"></div>
+  <div class="container text-center" style="position:relative;z-index:1">
+    <div class="fade-in">
+      <span class="tag tag-light">Travaillons ensemble</span>
+      <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem);color:var(--white);margin-bottom:1rem">Une question pour notre équipe ?</h2>
+      <p style="color:rgba(255,255,255,0.6);margin-bottom:2rem;max-width:440px;margin-left:auto;margin-right:auto">Nous sommes disponibles pour répondre à toutes vos questions sur la plateforme et les formations.</p>
+      <a href="contact.html" class="btn btn-accent">Nous contacter</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Skill<span>Up</span></a>
+        <p>Plateforme de formation professionnelle dédiée au développement des compétences. Apprenez, progressez, réussissez.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="formations.html">Formations</a></li>
+          <li><a href="equipe.html">Équipe</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>L'équipe</h4>
+        <ul>
+          <li><a href="equipe.html">Papa Amadou Kane</a></li>
+          <li><a href="equipe.html">Serigne A. B. Goumbala</a></li>
+          <li><a href="equipe.html">Haoua Mamadou Ndione</a></li>
+          <li><a href="equipe.html">Boubacar Thierry Sossou</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <strong>SkillUp</strong> · Projet ISI Groupe GL/IAGE · Module Atelier Créatif 2026
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

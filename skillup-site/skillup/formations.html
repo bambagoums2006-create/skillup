@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formations — SkillUp</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.page-hero {
+  background:var(--primary);
+  padding:10rem 0 5rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.page-hero::before {
+  content:'';position:absolute;top:-40%;left:50%;
+  transform:translateX(-50%);
+  width:900px;height:900px;border-radius:50%;
+  background:radial-gradient(circle,rgba(244,162,97,0.15) 0%,transparent 65%);
+  pointer-events:none;
+}
+.page-hero h1 { font-size:clamp(2.2rem,5vw,3.5rem); color:var(--white); margin-bottom:1rem; }
+.page-hero p  { color:rgba(255,255,255,0.6); font-size:1.05rem; max-width:500px; margin:0 auto; }
+.breadcrumb   { display:flex;gap:0.5rem;align-items:center;justify-content:center;margin-bottom:1.5rem;font-size:0.82rem; }
+.breadcrumb a { color:rgba(255,255,255,0.4);text-decoration:none;transition:color var(--transition); }
+.breadcrumb a:hover { color:var(--white); }
+.breadcrumb span { color:rgba(255,255,255,0.2); }
+.breadcrumb strong { color:rgba(255,255,255,0.7); }
+
+/* FILTERS */
+.filters-bar {
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:70px;
+  z-index:100;
+  padding:0;
+}
+.filters-inner {
+  display:flex;
+  gap:0.5rem;
+  align-items:center;
+  overflow-x:auto;
+  padding:1rem 2rem;
+  max-width:1100px;
+  margin:0 auto;
+}
+.filter-btn {
+  display:inline-flex;
+  align-items:center;
+  gap:0.4rem;
+  padding:0.55rem 1.2rem;
+  border-radius:50px;
+  font-size:0.85rem;
+  font-weight:500;
+  border:1.5px solid var(--border);
+  background:transparent;
+  color:var(--muted);
+  cursor:pointer;
+  transition:all var(--transition);
+  white-space:nowrap;
+  font-family:'DM Sans',sans-serif;
+}
+.filter-btn:hover  { border-color:var(--primary); color:var(--primary); }
+.filter-btn.active { background:var(--primary); color:var(--white); border-color:var(--primary); }
+
+/* GRID */
+.formations-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+  margin-top:2.5rem;
+}
+.formation-item {
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  transition:transform var(--transition),box-shadow var(--transition),opacity var(--transition);
+  display:flex;
+  flex-direction:column;
+}
+.formation-item:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); }
+
+.f-thumb {
+  height:160px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:3.5rem;
+  position:relative;
+  flex-shrink:0;
+}
+.f-thumb .f-badge {
+  position:absolute;
+  top:14px;right:14px;
+  font-size:0.7rem;
+  font-weight:600;
+  padding:0.3rem 0.7rem;
+  border-radius:50px;
+  background:rgba(255,255,255,0.2);
+  color:var(--white);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,0.2);
+}
+.f-body { padding:1.4rem; flex:1; display:flex; flex-direction:column; }
+.f-cat {
+  font-size:0.72rem;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:0.07em;
+  color:var(--accent);
+  margin-bottom:0.4rem;
+}
+.f-body h3 { font-size:1.05rem; margin-bottom:0.5rem; }
+.f-body p  { font-size:0.85rem; color:var(--muted); line-height:1.65; flex:1; margin-bottom:1.2rem; }
+
+.f-meta {
+  display:flex;
+  gap:1.2rem;
+  font-size:0.8rem;
+  color:var(--muted);
+  margin-bottom:1.2rem;
+  flex-wrap:wrap;
+}
+.f-meta span { display:flex; align-items:center; gap:0.3rem; }
+.f-footer {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-top:1rem;
+  border-top:1px solid var(--border);
+  margin-top:auto;
+}
+.f-level {
+  font-size:0.78rem;
+  padding:0.3rem 0.8rem;
+  border-radius:50px;
+  font-weight:500;
+}
+.level-debutant  { background:#e8f5e9; color:#2e7d32; }
+.level-inter     { background:#fff3e0; color:#e65100; }
+.level-avance    { background:#fce4ec; color:#c2185b; }
+.f-link {
+  font-size:0.85rem;
+  font-weight:500;
+  color:var(--primary);
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  gap:0.3rem;
+  transition:gap var(--transition),color var(--transition);
+}
+.f-link:hover { color:var(--accent); gap:0.6rem; }
+
+/* HIGHLIGHT CARD (1st) */
+.formation-featured {
+  grid-column: span 3;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+}
+.formation-featured .f-thumb { height:auto; min-height:220px; border-radius:0; }
+.formation-featured .f-body  { padding:2.5rem; }
+.formation-featured h3 { font-size:1.5rem; }
+
+@media (max-width:900px) {
+  .formations-grid { grid-template-columns:1fr 1fr; }
+  .formation-featured { grid-column:span 2; grid-template-columns:1fr; }
+  .formation-featured .f-thumb { min-height:180px; }
+}
+@media (max-width:600px) {
+  .formations-grid { grid-template-columns:1fr; }
+  .formation-featured { grid-column:span 1; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Skill<span>Up</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="apropos.html">À propos</a></li>
+    <li><a href="formations.html">Formations</a></li>
+    <li><a href="equipe.html">Équipe</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Nous contacter</a>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Accueil</a>
+  <a href="apropos.html">À propos</a>
+  <a href="formations.html">Formations</a>
+  <a href="equipe.html">Équipe</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="index.html">Accueil</a><span>/</span><strong>Formations</strong>
+    </nav>
+    <span class="tag tag-light" style="margin-bottom:1.2rem;display:inline-block">Catalogue 2026</span>
+    <h1>Nos <em style="color:var(--accent2);font-style:normal">formations</em></h1>
+    <p>12 formations certifiantes pour développer vos compétences professionnelles et accélérer votre carrière.</p>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<div class="filters-bar">
+  <div class="filters-inner">
+    <button class="filter-btn active" data-filter="all">Toutes (12)</button>
+    <button class="filter-btn" data-filter="management">💼 Management</button>
+    <button class="filter-btn" data-filter="marketing">📣 Marketing</button>
+    <button class="filter-btn" data-filter="tech">💻 Technologie</button>
+    <button class="filter-btn" data-filter="finance">💰 Finance</button>
+    <button class="filter-btn" data-filter="rh">👥 Ressources humaines</button>
+  </div>
+</div>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="formations-grid">
+
+      <!-- FEATURED -->
+      <div class="formation-item formation-featured fade-in" data-category="management">
+        <div class="f-thumb" style="background:linear-gradient(135deg,#0f0e17,#1a1a2e)">
+          💼
+          <span class="f-badge">⭐ Populaire</span>
+        </div>
+        <div class="f-body">
+          <div class="f-cat">Management</div>
+          <h3>Gestion de projet Agile</h3>
+          <p>Maîtrisez les méthodes Agile (Scrum, Kanban) et devenez un chef de projet efficace. Cette formation intensive vous donne toutes les clés pour piloter vos équipes avec agilité et atteindre vos objectifs.</p>
+          <div class="f-meta">
+            <span>⏱ 8 semaines</span>
+            <span>📽 32 heures de contenu</span>
+            <span>👥 120 apprenants</span>
+          </div>
+          <div class="f-footer">
+            <span class="f-level level-debutant">Débutant</span>
+            <a href="contact.html" class="f-link">S'inscrire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marketing -->
+      <div class="formation-item fade-in" data-category="marketing">
+        <div class="f-thumb" style="background:linear-gradient(135deg,#e63946,#c1121f)">📣</div>
+        <div class="f-body">
+          <div class="f-cat">Marketing</div>
+          <h3>Marketing Digital</h3>
+          <p>SEO, réseaux sociaux, email marketing et analytics. Toutes les compétences du marketeur digital moderne.</p>
+          <div class="f-meta"><span>⏱ 6 semaines</span><span>📽 24h</span></div>
+          <div class="f-footer">
+            <span class="f-level level-inter">Intermédiaire</span>
+            <a href="contact.html" class="f-link">S'inscrire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech -->
+      <div class="formation-item fade-in" data-category="tech">
+        <div class="f-thumb" style="background:linear-gradient(135deg,#f4a261,#e76f51)">💻</div>
+        <div class="f-body">
+          <div class="f-cat">Technologie</div>
+          <h3>Introduction au Développement Web</h3>
+          <p>HTML, CSS, JavaScript : les fondamentaux pour créer vos premiers sites web professionnels.</p>
+          <div class="f-meta"><span>⏱ 10 semaines</span><span>📽 40h</span></div>
+          <div class="f-footer">
+            <span class="f-level level-debutant">Débutant</span>
+            <a href="contact.html" class="f-link">S'inscrire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Finance -->
+      <div class="formation-item fade-in" data-category="finance">
+        <div class="f-thumb" style="background:linear-gradient(135deg,#06d6a0,#028090)">💰</div>
+        <div class="f-body">
+          <div class="f-cat">Finance</div>
+          <h3>Finance d'entreprise</h3>
+          <p>Comprenez les états financiers, la gestion de trésorerie et la prise de décision financière.</p>
+          <div class="f-meta"><span>⏱ 8 semaines</span><span>📽 28h</span></div>
+          <div class="f-footer">
+            <span class="f-level level-inter">Intermédiaire</span>
+            <a href="contact.html" class="f-link">S'inscrire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RH -->
+      <div class="formation-item fade-in" data-category="rh">
+        <div class="f-thumb" style="background:linear-gradient(135deg,#8338ec,#3a0ca3)">👥</div>
+        <div class="f-body">
+          <div class="f-cat">Ressources humaines</div>
+          <h3>Recrutement & Talent Management</h3>
+          <p>Maîtrisez les outils et techniques modernes du recrutement et de la gestion des talents.</p>
+          <div class="f-meta"><span>⏱ 5 semaines</span><span>📽 20h</span></div>
+          <div class="f-footer">
+            <span class="f-level level-debutant">Débutant</span>
+            <a href="contact.html" class="f-link">S'inscrire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marketing 2 -->
+      <div class="formation-item fade-in" data-category="marketing">
+        <div class="f-thumb" style="background:linear-gradient(135deg,#ff6b6b,#ee0979)">📊</div>
+        <div class="f-body">
+          <div class="f-cat">Marketing</div>
+          <h3>Stratégie de contenu</h3>
+          <p>Créez une stratégie éditoriale efficace et produisez du contenu qui convertit et engage.</p>
+          <div class="f-meta"><span>⏱ 4 semaines</span><span>📽 16h</span></div>
+          <div class="f-footer">
+            <span class="f-level level-inter">Intermédiaire</span>
+            <a href="contact.html" class="f-link">S'inscrire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech 2 -->
+      <div class="formation-item fade-in" data-category="tech">
+        <div class="f-thumb" style="background:linear-gradient(135deg,#4361ee,#3a0ca3)">🤖</div>
+        <div class="f-body">
+          <div class="f-cat">Technologie</div>
+          <h3>Intelligence Artificielle appliquée</h3>
+          <p>Comprendre et utiliser l'IA dans votre métier : outils, prompts, workflows et cas d'usage concrets.</p>
+          <div class="f-meta"><span>⏱ 6 semaines</span><span>📽 24h</span></div>
+          <div class="f-footer">
+            <span class="f-level level-debutant">Débutant</span>
+            <a href="contact.html" class="f-link">S'inscrire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Management 2 -->
+      <div class="formation-item fade-in" data-category="management">
+        <div class="f-thumb" style="background:linear-gradient(135deg,#2ec4b6,#011627)">🎯</div>
+        <div class="f-body">
+          <div class="f-cat">Management</div>
+          <h3>Leadership & Management d'équipe</h3>
+          <p>Développez vos qualités de leader, motivez vos équipes et créez un environnement de travail performant.</p>
+          <div class="f-meta"><span>⏱ 7 semaines</span><span>📽 28h</span></div>
+          <div class="f-footer">
+            <span class="f-level level-avance">Avancé</span>
+            <a href="contact.html" class="f-link">S'inscrire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Finance 2 -->
+      <div class="formation-item fade-in" data-category="finance">
+        <div class="f-thumb" style="background:linear-gradient(135deg,#f72585,#7209b7)">📈</div>
+        <div class="f-body">
+          <div class="f-cat">Finance</div>
+          <h3>Analyse financière & Investissement</h3>
+          <p>Apprenez à analyser des opportunités d'investissement et à gérer un portefeuille efficacement.</p>
+          <div class="f-meta"><span>⏱ 10 semaines</span><span>📽 40h</span></div>
+          <div class="f-footer">
+            <span class="f-level level-avance">Avancé</span>
+            <a href="contact.html" class="f-link">S'inscrire →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-pad" style="background:var(--light);border-top:1px solid var(--border)">
+  <div class="container text-center fade-in">
+    <span class="tag tag-accent">Une question ?</span>
+    <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:0.8rem">Vous ne savez pas quelle formation choisir ?</h2>
+    <p style="color:var(--muted);margin-bottom:2rem;max-width:440px;margin-left:auto;margin-right:auto">Notre équipe est là pour vous orienter vers la formation la mieux adaptée à votre profil et vos objectifs.</p>
+    <a href="contact.html" class="btn btn-accent">Nous contacter</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Skill<span>Up</span></a>
+        <p>Plateforme de formation professionnelle dédiée au développement des compétences. Apprenez, progressez, réussissez.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="formations.html">Formations</a></li>
+          <li><a href="equipe.html">Équipe</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Catégories</h4>
+        <ul>
+          <li><a href="formations.html">Management</a></li>
+          <li><a href="formations.html">Marketing</a></li>
+          <li><a href="formations.html">Technologie</a></li>
+          <li><a href="formations.html">Finance</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <strong>SkillUp</strong> · Projet ISI Groupe GL/IAGE · Module Atelier Créatif 2026
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
